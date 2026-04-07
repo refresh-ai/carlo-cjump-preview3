@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=League+Spartan:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&family=Anton&display=swap');
 
 :root {
   --color-black: #0e0f12;
@@ -9,8 +9,9 @@
   --color-red: #d32f2f;
   
   --font-primary: 'League Spartan', sans-serif;
-  --font-secondary: 'Oswald', sans-serif;
-  --font-hero: 'Anton', sans-serif;
+  --font-secondary: 'Inter', sans-serif;
+  --font-hero: 'Inter', sans-serif;
+  --font-accent: 'Anton', sans-serif;
   
   --spacing-small: 1rem;
   --spacing-medium: 2rem;
@@ -40,11 +41,24 @@ body {
 
 .heading-hero {
   font-family: var(--font-hero);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 5vw, 4.5rem);
   line-height: 1.1;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
   letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .desktop-br {
+    display: none;
+  }
+  .heading-hero {
+    font-size: clamp(1.2rem, 3.8vw, 2rem) !important;
+  }
+  .heading-hero span {
+    white-space: normal !important;
+    text-align: center;
+  }
 }
 
 .heading-section {

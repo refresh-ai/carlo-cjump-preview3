@@ -21,6 +21,33 @@ function ReactFaqItem({ title, children }: { title: string, children: React.Reac
 }
 
 function App() {
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+    const startPosition = window.pageYOffset;
+    const distance = targetPosition - startPosition;
+    const duration = 1000;
+    let start: number | null = null;
+
+    window.requestAnimationFrame(function step(timestamp) {
+      if (!start) start = timestamp;
+      const progress = timestamp - start;
+      const percentage = Math.min(progress / duration, 1);
+      
+      // Easing function for smooth stop
+      const ease = (t: number) => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+      
+      window.scrollTo(0, startPosition + distance * ease(percentage));
+      
+      if (progress < duration) {
+        window.requestAnimationFrame(step);
+      }
+    });
+  };
+
   return (
     <div className="app-wrapper">
       {/* ATMOSPHERIC BACKGROUND EFFECTS */}
@@ -33,16 +60,34 @@ function App() {
         {/* HERO SECTION */}
         <section className="section hero">
           <div className="hero-glow"></div>
-          <div className="container">
-            <div className="hero-content">
-              <h1 className="heading-hero" style={{ textTransform: 'none' }}>
-                Mehr Sprungkraft und Explosivität –<br/>
-                <span className="text-blue">mit einem Plan wie im Leistungssport</span>
+          <div className="container" style={{ maxWidth: '1400px', padding: '0 2rem' }}>
+            <div className="hero-content" style={{ maxWidth: '100%', width: '100%' }}>
+              <img 
+                src="/CJ_Images/CJ_2.png" 
+                alt="CJ Training Logo" 
+                style={{ height: '100px', width: 'auto', marginBottom: '2rem' }}
+              />
+              <h1 className="heading-hero" style={{ 
+                textTransform: 'none', 
+                fontSize: 'clamp(1.5rem, 4.2vw, 4rem)',
+                lineHeight: '1.1',
+                margin: '0 auto 2rem auto',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center'
+              }}>
+                <span style={{ whiteSpace: 'nowrap' }}>Mehr Sprungkraft und Explosivität –</span>
+                <span className="text-blue" style={{ whiteSpace: 'nowrap' }}>mit einem Plan wie im Leistungssport</span>
               </h1>
               <p className="paragraph text-white-70" style={{ fontSize: '1.25rem', marginBottom: '2rem' }}>
                 Trainiere nicht wie alle anderen – trainiere wie ein echter Athlet. Mit einem klaren Plan, persönlicher Betreuung und Training, das zu dir passt und dich wirklich nach vorne bringt.
               </p>
-              <a href="#pay" className="btn btn-primary" style={{ fontSize: '1.25rem', padding: '1.2rem 3rem' }}>
+              <a 
+                href="#pay" 
+                className="btn btn-primary" 
+                style={{ fontSize: '1.25rem', padding: '1.2rem 3rem' }}
+                onClick={(e) => scrollToSection(e, 'pay')}
+              >
                 Jetzt CJump-Athlet werden
               </a>
               <p style={{ marginTop: '0.75rem', fontSize: '0.9rem', color: 'rgba(255,255,255,0.6)' }}>
@@ -113,7 +158,12 @@ function App() {
         {/* CTA BEREICH */}
         <section className="section text-center" style={{ padding: '4rem 0' }}>
           <div className="container">
-            <a href="#pay" className="btn btn-primary" style={{ fontSize: '1.25rem', padding: '1.2rem 3rem' }}>
+            <a 
+              href="#pay" 
+              className="btn btn-primary" 
+              style={{ fontSize: '1.25rem', padding: '1.2rem 3rem' }}
+              onClick={(e) => scrollToSection(e, 'pay')}
+            >
               Jetzt CJump-Athlet werden
             </a>
             <p style={{ marginTop: '0.75rem', fontSize: '0.9rem', color: 'rgba(255,255,255,0.6)' }}>
@@ -328,12 +378,29 @@ function App() {
 
       <footer className="section-dark" style={{ padding: '3rem 0', textAlign: 'center', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
         <div className="container">
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '2rem', marginBottom: '2rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '2rem', marginBottom: '1.5rem' }}>
             <a href="#impressum" style={{ color: 'var(--color-white-70)', textDecoration: 'none', fontSize: '0.9rem', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-white)'} onMouseOut={(e) => e.currentTarget.style.color = 'var(--color-white-70)'}>Impressum</a>
             <a href="#datenschutz" style={{ color: 'var(--color-white-70)', textDecoration: 'none', fontSize: '0.9rem', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-white)'} onMouseOut={(e) => e.currentTarget.style.color = 'var(--color-white-70)'}>Datenschutz</a>
-            <a href="#agb" style={{ color: 'var(--color-white-70)', textDecoration: 'none', fontSize: '0.9rem', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-white)'} onMouseOut={(e) => e.currentTarget.style.color = 'var(--color-white-70)'}>AGB (inkl. Coaching + Kündigung + Garantie-Regeln + Haftungsausschluss)</a>
+            <a href="#agb" style={{ color: 'var(--color-white-70)', textDecoration: 'none', fontSize: '0.9rem', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-white)'} onMouseOut={(e) => e.currentTarget.style.color = 'var(--color-white-70)'}>AGB</a>
             <a href="#widerruf" style={{ color: 'var(--color-white-70)', textDecoration: 'none', fontSize: '0.9rem', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-white)'} onMouseOut={(e) => e.currentTarget.style.color = 'var(--color-white-70)'}>Widerruf</a>
           </div>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', marginBottom: '2rem' }}>
+            <a href="https://www.tiktok.com/@cjump.training" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.4)', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-white)'} onMouseOut={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.4)'}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.98-.23-2.81.36-.54.38-.89.98-1.01 1.64-.13.64.01 1.35.35 1.9.34.56.9.94 1.53 1.05.62.11 1.28-.03 1.83-.34.33-.2.6-.53.74-.88.16-.41.17-.85.17-1.28.02-3.26-.06-6.52-.02-9.78z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/cjump.training" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.4)', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-white)'} onMouseOut={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.4)'}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://www.youtube.com/@cjump.training" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.4)', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.currentTarget.style.color = 'var(--color-white)'} onMouseOut={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.4)'}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+            </a>
+          </div>
+          <img 
+            src="/CJ_Images/CJ_2.png" 
+            alt="CJ Training Logo" 
+            style={{ height: '70px', width: 'auto', marginBottom: '1.5rem', opacity: 0.9 }}
+          />
           <h2 className="logo" style={{ marginBottom: '0.5rem', fontSize: '1.5rem' }}>CJ<span className="text-blue"> TRAINING</span></h2>
           <p className="text-white-70" style={{ fontSize: '0.8rem' }}>© 2026 Carlo Jeremiah. Alle Rechte vorbehalten.</p>
         </div>
